@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         115 瀑布流阅览器
 // @namespace    115-gallery
-// @version      0.8.2
+// @version      0.8.3
 // @description  在 115 网页里以瀑布流浏览图片和视频
 // @license      GPL-3.0-or-later
 // @icon         https://115.com/favicon.ico
@@ -5280,6 +5280,7 @@
 		showTags: false,
 		mobileOptimize: true,
 		cover: { ...DEFAULT_COVER },
+		coverCustom: false,
 		frameCacheMB: 500,
 		folderCacheGB: 20,
 		cacheLocation: "browser",
@@ -5308,6 +5309,7 @@
 		"showFilename",
 		"showTags",
 		"mobileOptimize",
+		"coverCustom",
 		"viewerStrip",
 		"playlistPinned",
 		"cloudSync",
@@ -5372,6 +5374,7 @@
 				showTags: false,
 				uiVersion: 1
 			});
+			if (saved.coverCustom === void 0 && saved.cover && (saved.cover.mode !== DEFAULT_COVER.mode || saved.cover.value !== DEFAULT_COVER.value)) saved.coverCustom = true;
 			return {
 				...DEFAULTS,
 				cover: { ...DEFAULTS.cover },
@@ -15476,21 +15479,21 @@
 							onClick: ($event) => unref(ui).settingsTab = t.id
 						}, toDisplayString(t.label), 11, _hoisted_5$9);
 					}), 128))]),
-					unref(ui).settingsTab === "server-links" ? (openBlock(), createElementBlock("div", _hoisted_6$7, [createBaseVNode("div", _hoisted_7$6, [createBaseVNode("span", _hoisted_8$6, [_cache[41] || (_cache[41] = createBaseVNode("b", null, "在服务版里打开", -1)), createBaseVNode("small", null, "这些在服务版（" + toDisplayString(unref(settings).serverUrl) + "）里管理，点了在新标签页打开", 1)]), createBaseVNode("div", _hoisted_9$6, [(openBlock(), createElementBlock(Fragment, null, renderList(SERVER_PAGES, (p) => {
+					unref(ui).settingsTab === "server-links" ? (openBlock(), createElementBlock("div", _hoisted_6$7, [createBaseVNode("div", _hoisted_7$6, [createBaseVNode("span", _hoisted_8$6, [_cache[42] || (_cache[42] = createBaseVNode("b", null, "在服务版里打开", -1)), createBaseVNode("small", null, "这些在服务版（" + toDisplayString(unref(settings).serverUrl) + "）里管理，点了在新标签页打开", 1)]), createBaseVNode("div", _hoisted_9$6, [(openBlock(), createElementBlock(Fragment, null, renderList(SERVER_PAGES, (p) => {
 						return createBaseVNode("button", {
 							key: p.id,
 							class: "btn",
 							onClick: ($event) => openServerPage(p.id)
 						}, toDisplayString(p.label), 9, _hoisted_10$5);
 					}), 64))])])])) : platformTab.value ? (openBlock(), createElementBlock("div", _hoisted_11$3, [(openBlock(), createBlock(resolveDynamicComponent(platformTab.value.component)))])) : unref(ui).settingsTab === "view" ? (openBlock(), createElementBlock("div", _hoisted_12$2, [
-						createBaseVNode("div", _hoisted_13$2, [_cache[42] || (_cache[42] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "外观"), createBaseVNode("small", null, "深色看图、看视频不刺眼；跟随系统时随系统的深浅色切换")], -1)), createBaseVNode("div", _hoisted_14$2, [(openBlock(), createElementBlock(Fragment, null, renderList(themes, (t) => {
+						createBaseVNode("div", _hoisted_13$2, [_cache[43] || (_cache[43] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "外观"), createBaseVNode("small", null, "深色看图、看视频不刺眼；跟随系统时随系统的深浅色切换")], -1)), createBaseVNode("div", _hoisted_14$2, [(openBlock(), createElementBlock(Fragment, null, renderList(themes, (t) => {
 							return createBaseVNode("button", {
 								key: t.id,
 								class: normalizeClass({ active: unref(settings).theme === t.id }),
 								onClick: ($event) => unref(settings).theme = t.id
 							}, toDisplayString(t.label), 11, _hoisted_15$1);
 						}), 64))])]),
-						createBaseVNode("div", _hoisted_16$1, [_cache[43] || (_cache[43] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "卡片尺寸"), createBaseVNode("small", null, "与顶栏 XS–L 相同")], -1)), createBaseVNode("div", _hoisted_17$1, [(openBlock(), createElementBlock(Fragment, null, renderList(sizes, (sz) => {
+						createBaseVNode("div", _hoisted_16$1, [_cache[44] || (_cache[44] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "卡片尺寸"), createBaseVNode("small", null, "与顶栏 XS–L 相同")], -1)), createBaseVNode("div", _hoisted_17$1, [(openBlock(), createElementBlock(Fragment, null, renderList(sizes, (sz) => {
 							return createBaseVNode("button", {
 								key: sz,
 								class: normalizeClass({ active: unref(settings).thumbnailSize === sz }),
@@ -15498,7 +15501,7 @@
 							}, toDisplayString(sz), 11, _hoisted_18$1);
 						}), 64))])]),
 						createBaseVNode("div", _hoisted_19$1, [
-							_cache[44] || (_cache[44] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "文件夹卡片宽度"), createBaseVNode("small", null, "主区域顶部「文件夹」那一排，和图片的 XS–L 分开调；拖动时后面的列表跟着变")], -1)),
+							_cache[45] || (_cache[45] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "文件夹卡片宽度"), createBaseVNode("small", null, "主区域顶部「文件夹」那一排，和图片的 XS–L 分开调；拖动时后面的列表跟着变")], -1)),
 							createVNode(SizeSlider_default, {
 								modelValue: unref(settings).folderWidth,
 								"onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => unref(settings).folderWidth = $event),
@@ -15518,23 +15521,23 @@
 								onClick: _cache[2] || (_cache[2] = ($event) => unref(settings).folderWidth = unref(FOLDER_WIDTH).def)
 							}, "恢复默认", 8, _hoisted_21$1)])
 						]),
-						createBaseVNode("label", _hoisted_22$1, [_cache[45] || (_cache[45] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "显示文件名")], -1)), withDirectives(createBaseVNode("input", {
+						createBaseVNode("label", _hoisted_22$1, [_cache[46] || (_cache[46] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "显示文件名")], -1)), withDirectives(createBaseVNode("input", {
 							"onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => unref(settings).showFilename = $event),
 							type: "checkbox"
 						}, null, 512), [[vModelCheckbox, unref(settings).showFilename]])]),
-						createBaseVNode("label", _hoisted_23$1, [_cache[46] || (_cache[46] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "显示类型标签")], -1)), withDirectives(createBaseVNode("input", {
+						createBaseVNode("label", _hoisted_23$1, [_cache[47] || (_cache[47] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "显示类型标签")], -1)), withDirectives(createBaseVNode("input", {
 							"onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => unref(settings).showTags = $event),
 							type: "checkbox"
 						}, null, 512), [[vModelCheckbox, unref(settings).showTags]])]),
-						createBaseVNode("label", _hoisted_24$1, [_cache[47] || (_cache[47] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "移动端优化"), createBaseVNode("small", null, "窄屏自动减少列数")], -1)), withDirectives(createBaseVNode("input", {
+						createBaseVNode("label", _hoisted_24$1, [_cache[48] || (_cache[48] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "移动端优化"), createBaseVNode("small", null, "窄屏自动减少列数")], -1)), withDirectives(createBaseVNode("input", {
 							"onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => unref(settings).mobileOptimize = $event),
 							type: "checkbox"
 						}, null, 512), [[vModelCheckbox, unref(settings).mobileOptimize]])]),
-						createBaseVNode("label", _hoisted_25$1, [_cache[48] || (_cache[48] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "大图底部缩略图条"), createBaseVNode("small", null, "查看大图、浏览视频帧时显示前后几张，点击切换")], -1)), withDirectives(createBaseVNode("input", {
+						createBaseVNode("label", _hoisted_25$1, [_cache[49] || (_cache[49] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "大图底部缩略图条"), createBaseVNode("small", null, "查看大图、浏览视频帧时显示前后几张，点击切换")], -1)), withDirectives(createBaseVNode("input", {
 							"onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => unref(settings).viewerStrip = $event),
 							type: "checkbox"
 						}, null, 512), [[vModelCheckbox, unref(settings).viewerStrip]])]),
-						createBaseVNode("div", _hoisted_26$1, [createBaseVNode("span", _hoisted_27$1, [_cache[49] || (_cache[49] = createBaseVNode("b", null, "记住阅读位置", -1)), createBaseVNode("small", null, "开启后下次打开同一目录回到上次看到的位置；关闭时只在本次打开期间返回上级保留位置" + toDisplayString(savedPositions.value ? `（已记住 ${savedPositions.value} 个目录）` : ""), 1)]), createBaseVNode("span", _hoisted_28$1, [savedPositions.value ? (openBlock(), createElementBlock("button", {
+						createBaseVNode("div", _hoisted_26$1, [createBaseVNode("span", _hoisted_27$1, [_cache[50] || (_cache[50] = createBaseVNode("b", null, "记住阅读位置", -1)), createBaseVNode("small", null, "开启后下次打开同一目录回到上次看到的位置；关闭时只在本次打开期间返回上级保留位置" + toDisplayString(savedPositions.value ? `（已记住 ${savedPositions.value} 个目录）` : ""), 1)]), createBaseVNode("span", _hoisted_28$1, [savedPositions.value ? (openBlock(), createElementBlock("button", {
 							key: 0,
 							class: "btn",
 							onClick: clearPositions
@@ -15543,8 +15546,8 @@
 							type: "checkbox",
 							"aria-label": "记住阅读位置"
 						}, null, 512), [[vModelCheckbox, unref(settings).rememberPosition]])])]),
-						_cache[53] || (_cache[53] = createBaseVNode("h4", { class: "g115-set-sub" }, "两侧抽屉", -1)),
-						createBaseVNode("div", _hoisted_29$1, [_cache[50] || (_cache[50] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "弹出方式"), createBaseVNode("small", null, "收藏、合集、待复制、目录按钮统一；悬停时点一下按钮可钉住不收起。触屏总是点击")], -1)), createBaseVNode("div", _hoisted_30$1, [createBaseVNode("button", {
+						_cache[54] || (_cache[54] = createBaseVNode("h4", { class: "g115-set-sub" }, "两侧抽屉", -1)),
+						createBaseVNode("div", _hoisted_29$1, [_cache[51] || (_cache[51] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "弹出方式"), createBaseVNode("small", null, "收藏、合集、待复制、目录按钮统一；悬停时点一下按钮可钉住不收起。触屏总是点击")], -1)), createBaseVNode("div", _hoisted_30$1, [createBaseVNode("button", {
 							class: normalizeClass({ active: unref(settings).drawerTrigger === "hover" }),
 							onClick: _cache[8] || (_cache[8] = ($event) => unref(settings).drawerTrigger = "hover")
 						}, "鼠标悬停", 2), createBaseVNode("button", {
@@ -15552,7 +15555,7 @@
 							onClick: _cache[9] || (_cache[9] = ($event) => unref(settings).drawerTrigger = "click")
 						}, "点击", 2)])]),
 						createBaseVNode("div", _hoisted_31$1, [
-							_cache[51] || (_cache[51] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "左侧抽屉（收藏 / 合集）"), createBaseVNode("small", null, "拖动滑条时抽屉会打开，实时看效果；也可以直接拖动抽屉边缘调宽度")], -1)),
+							_cache[52] || (_cache[52] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "左侧抽屉（收藏 / 合集）"), createBaseVNode("small", null, "拖动滑条时抽屉会打开，实时看效果；也可以直接拖动抽屉边缘调宽度")], -1)),
 							createVNode(SizeSlider_default, {
 								modelValue: unref(settings).railWidth,
 								"onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => unref(settings).railWidth = $event),
@@ -15582,7 +15585,7 @@
 							])
 						]),
 						createBaseVNode("div", _hoisted_32$1, [
-							_cache[52] || (_cache[52] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "右侧目录树"), createBaseVNode("small", null, "拖动滑条时目录树会打开，设置面板临时挪到左边")], -1)),
+							_cache[53] || (_cache[53] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "右侧目录树"), createBaseVNode("small", null, "拖动滑条时目录树会打开，设置面板临时挪到左边")], -1)),
 							createVNode(SizeSlider_default, {
 								modelValue: unref(settings).treeWidth,
 								"onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => unref(settings).treeWidth = $event),
@@ -15616,20 +15619,24 @@
 							onClick: resetDrawers
 						}, "恢复默认大小")])
 					])) : unref(ui).settingsTab === "video" ? (openBlock(), createElementBlock("div", _hoisted_33$1, [
-						createBaseVNode("div", _hoisted_34$1, [createBaseVNode("span", _hoisted_35$1, [_cache[54] || (_cache[54] = createBaseVNode("b", null, "视频封面位置", -1)), createBaseVNode("small", null, toDisplayString(unref(settings).cover.mode === "percent" ? "取视频时长的百分比处，可跳过片头" : "取固定秒数；视频更短时取一半处"), 1)]), createBaseVNode("span", _hoisted_36$1, [
+						createBaseVNode("div", _hoisted_34$1, [createBaseVNode("span", _hoisted_35$1, [_cache[55] || (_cache[55] = createBaseVNode("b", null, "视频封面位置", -1)), createBaseVNode("small", null, toDisplayString(unref(settings).cover.mode === "percent" ? "取视频时长的百分比处，可跳过片头" : "取固定秒数；视频更短时取一半处"), 1)]), createBaseVNode("span", _hoisted_36$1, [
 							withDirectives(createBaseVNode("select", {
 								"onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => unref(settings).cover.mode = $event),
 								"aria-label": "封面取帧方式",
-								onChange: _cache[15] || (_cache[15] = ($event) => unref(settings).cover.value = unref(settings).cover.mode === "percent" ? 25 : 30)
-							}, [..._cache[55] || (_cache[55] = [createBaseVNode("option", { value: "percent" }, "百分比", -1), createBaseVNode("option", { value: "seconds" }, "固定秒数", -1)])], 544), [[vModelSelect, unref(settings).cover.mode]]),
+								onChange: _cache[15] || (_cache[15] = ($event) => {
+									unref(settings).cover.value = unref(settings).cover.mode === "percent" ? 25 : 30;
+									unref(settings).coverCustom = true;
+								})
+							}, [..._cache[56] || (_cache[56] = [createBaseVNode("option", { value: "percent" }, "百分比", -1), createBaseVNode("option", { value: "seconds" }, "固定秒数", -1)])], 544), [[vModelSelect, unref(settings).cover.mode]]),
 							withDirectives(createBaseVNode("input", {
 								"onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => unref(settings).cover.value = $event),
 								class: "inp",
 								type: "number",
 								min: "0",
 								max: unref(settings).cover.mode === "percent" ? 100 : 86400,
-								"aria-label": "封面取帧数值"
-							}, null, 8, _hoisted_37$1), [[
+								"aria-label": "封面取帧数值",
+								onChange: _cache[17] || (_cache[17] = ($event) => unref(settings).coverCustom = true)
+							}, null, 40, _hoisted_37$1), [[
 								vModelText,
 								unref(settings).cover.value,
 								void 0,
@@ -15640,16 +15647,16 @@
 							]]),
 							createBaseVNode("span", null, toDisplayString(unref(settings).cover.mode === "percent" ? "%" : "秒"), 1)
 						])]),
-						rawPlayback ? (openBlock(), createElementBlock("div", _hoisted_38$1, [..._cache[56] || (_cache[56] = [createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "视频播放器"), createBaseVNode("small", null, "自带播放器：已转码的经服务器转发，未转码的直连原文件；浏览器播不了时可以提交转码或用外部播放器（播放器右上角 ↗）")], -1)])])) : (openBlock(), createElementBlock("div", _hoisted_39$1, [createBaseVNode("span", _hoisted_40, [_cache[57] || (_cache[57] = createBaseVNode("b", null, "视频播放器", -1)), unref(settings).player === "lite" ? (openBlock(), createElementBlock("small", _hoisted_41, "自带播放器起播最快；未转码的视频改用 " + toDisplayString(unref(ui).master ? "115Master" : "官方播放页"), 1)) : unref(settings).player === "master" ? (openBlock(), createElementBlock("small", _hoisted_42, toDisplayString(unref(ui).master ? "内嵌 115Master 播放页（支持字幕、未转码视频）" : "未检测到 115Master，将新开官方播放页"), 1)) : (openBlock(), createElementBlock("small", _hoisted_43, "新开标签页打开 115 官方播放页"))]), createBaseVNode("span", _hoisted_44, [withDirectives(createBaseVNode("select", {
-							"onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => unref(settings).player = $event),
+						rawPlayback ? (openBlock(), createElementBlock("div", _hoisted_38$1, [..._cache[57] || (_cache[57] = [createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "视频播放器"), createBaseVNode("small", null, "自带播放器：已转码的经服务器转发，未转码的直连原文件；浏览器播不了时可以提交转码或用外部播放器（播放器右上角 ↗）")], -1)])])) : (openBlock(), createElementBlock("div", _hoisted_39$1, [createBaseVNode("span", _hoisted_40, [_cache[58] || (_cache[58] = createBaseVNode("b", null, "视频播放器", -1)), unref(settings).player === "lite" ? (openBlock(), createElementBlock("small", _hoisted_41, "自带播放器起播最快；未转码的视频改用 " + toDisplayString(unref(ui).master ? "115Master" : "官方播放页"), 1)) : unref(settings).player === "master" ? (openBlock(), createElementBlock("small", _hoisted_42, toDisplayString(unref(ui).master ? "内嵌 115Master 播放页（支持字幕、未转码视频）" : "未检测到 115Master，将新开官方播放页"), 1)) : (openBlock(), createElementBlock("small", _hoisted_43, "新开标签页打开 115 官方播放页"))]), createBaseVNode("span", _hoisted_44, [withDirectives(createBaseVNode("select", {
+							"onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => unref(settings).player = $event),
 							"aria-label": "视频播放器"
-						}, [..._cache[58] || (_cache[58] = [
+						}, [..._cache[59] || (_cache[59] = [
 							createBaseVNode("option", { value: "lite" }, "自带播放器", -1),
 							createBaseVNode("option", { value: "master" }, "115Master", -1),
 							createBaseVNode("option", { value: "official" }, "官方播放页", -1)
 						])], 512), [[vModelSelect, unref(settings).player]])])])),
-						createBaseVNode("div", _hoisted_45, [_cache[60] || (_cache[60] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "滚轮快进 / 后退"), createBaseVNode("small", null, "播放时画面上滚轮、← → 键每次跳过的秒数")], -1)), createBaseVNode("span", _hoisted_46, [withDirectives(createBaseVNode("input", {
-							"onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => unref(settings).seekSeconds = $event),
+						createBaseVNode("div", _hoisted_45, [_cache[61] || (_cache[61] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "滚轮快进 / 后退"), createBaseVNode("small", null, "播放时画面上滚轮、← → 键每次跳过的秒数")], -1)), createBaseVNode("span", _hoisted_46, [withDirectives(createBaseVNode("input", {
+							"onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => unref(settings).seekSeconds = $event),
 							class: "inp",
 							type: "number",
 							min: "1",
@@ -15664,18 +15671,18 @@
 								lazy: true,
 								number: true
 							}
-						]]), _cache[59] || (_cache[59] = createBaseVNode("span", null, "秒", -1))])]),
-						createBaseVNode("label", _hoisted_47, [_cache[61] || (_cache[61] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "播放列表固定显示"), createBaseVNode("small", null, "自带播放器右侧的本目录视频列表不随鼠标离开收起")], -1)), withDirectives(createBaseVNode("input", {
-							"onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => unref(settings).playlistPinned = $event),
+						]]), _cache[60] || (_cache[60] = createBaseVNode("span", null, "秒", -1))])]),
+						createBaseVNode("label", _hoisted_47, [_cache[62] || (_cache[62] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "播放列表固定显示"), createBaseVNode("small", null, "自带播放器右侧的本目录视频列表不随鼠标离开收起")], -1)), withDirectives(createBaseVNode("input", {
+							"onUpdate:modelValue": _cache[20] || (_cache[20] = ($event) => unref(settings).playlistPinned = $event),
 							type: "checkbox"
 						}, null, 512), [[vModelCheckbox, unref(settings).playlistPinned]])])
 					])) : unref(ui).settingsTab === "collections" ? (openBlock(), createElementBlock("div", _hoisted_48, [createVNode(CollectionSettings_default)])) : (openBlock(), createElementBlock("div", _hoisted_49, [
 						!unref(localCache) ? (openBlock(), createElementBlock("div", _hoisted_50, [
-							_cache[65] || (_cache[65] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "图片缓存（服务器）"), createBaseVNode("small", null, "缩略图和视频帧图存在服务器上，所有设备共用；超出上限后按最久未看的先删")], -1)),
-							createBaseVNode("div", _hoisted_51, [_cache[62] || (_cache[62] = createBaseVNode("span", null, "已用", -1)), serverStats.value ? (openBlock(), createElementBlock("span", _hoisted_52, toDisplayString(unref(formatSize)(serverStats.value.bytes)) + " / " + toDisplayString(unref(formatSize)(serverStats.value.maxBytes)), 1)) : (openBlock(), createElementBlock("span", _hoisted_53, toDisplayString(statsFailed.value ? "读取失败" : "读取中…"), 1))]),
+							_cache[66] || (_cache[66] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "图片缓存（服务器）"), createBaseVNode("small", null, "缩略图和视频帧图存在服务器上，所有设备共用；超出上限后按最久未看的先删")], -1)),
+							createBaseVNode("div", _hoisted_51, [_cache[63] || (_cache[63] = createBaseVNode("span", null, "已用", -1)), serverStats.value ? (openBlock(), createElementBlock("span", _hoisted_52, toDisplayString(unref(formatSize)(serverStats.value.bytes)) + " / " + toDisplayString(unref(formatSize)(serverStats.value.maxBytes)), 1)) : (openBlock(), createElementBlock("span", _hoisted_53, toDisplayString(statsFailed.value ? "读取失败" : "读取中…"), 1))]),
 							serverStats.value ? (openBlock(), createElementBlock("small", _hoisted_54, "缩略图 " + toDisplayString(serverStats.value.kinds.thumb.count) + " 张 · " + toDisplayString(unref(formatSize)(serverStats.value.kinds.thumb.bytes)) + "；帧图 " + toDisplayString(serverStats.value.kinds.frame.count) + " 张 · " + toDisplayString(unref(formatSize)(serverStats.value.kinds.frame.bytes)), 1)) : createCommentVNode("", true),
-							unref(ctrl).platform.serverCache ? (openBlock(), createElementBlock("div", _hoisted_55, [_cache[64] || (_cache[64] = createBaseVNode("span", null, "上限", -1)), createBaseVNode("span", _hoisted_56, [withDirectives(createBaseVNode("input", {
-								"onUpdate:modelValue": _cache[20] || (_cache[20] = ($event) => serverLimitGB.value = $event),
+							unref(ctrl).platform.serverCache ? (openBlock(), createElementBlock("div", _hoisted_55, [_cache[65] || (_cache[65] = createBaseVNode("span", null, "上限", -1)), createBaseVNode("span", _hoisted_56, [withDirectives(createBaseVNode("input", {
+								"onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => serverLimitGB.value = $event),
 								class: "inp",
 								type: "number",
 								min: "1",
@@ -15691,47 +15698,47 @@
 									lazy: true,
 									number: true
 								}
-							]]), _cache[63] || (_cache[63] = createTextVNode("GB", -1))])])) : createCommentVNode("", true),
+							]]), _cache[64] || (_cache[64] = createTextVNode("GB", -1))])])) : createCommentVNode("", true),
 							unref(ctrl).platform.serverCache ? (openBlock(), createElementBlock("div", _hoisted_57, [createBaseVNode("button", {
 								class: "btn",
-								onClick: _cache[21] || (_cache[21] = ($event) => clearServer("thumb"))
+								onClick: _cache[22] || (_cache[22] = ($event) => clearServer("thumb"))
 							}, toDisplayString(confirming.value === "srv-thumb" ? "确认清空（所有设备）" : "清空缩略图"), 1), createBaseVNode("button", {
 								class: "btn",
-								onClick: _cache[22] || (_cache[22] = ($event) => clearServer("frame"))
+								onClick: _cache[23] || (_cache[23] = ($event) => clearServer("frame"))
 							}, toDisplayString(confirming.value === "srv-frame" ? "确认清空（所有设备）" : "清空帧图"), 1)])) : createCommentVNode("", true)
 						])) : createCommentVNode("", true),
 						unref(localCache) ? (openBlock(), createElementBlock("div", _hoisted_58, [
-							_cache[78] || (_cache[78] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "图片缓存"), createBaseVNode("small", null, "缩略图和视频帧图存在哪里；超出上限后按最久未看的先删")], -1)),
+							_cache[79] || (_cache[79] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "图片缓存"), createBaseVNode("small", null, "缩略图和视频帧图存在哪里；超出上限后按最久未看的先删")], -1)),
 							createBaseVNode("div", _hoisted_59, [createBaseVNode("label", null, [createBaseVNode("input", {
 								type: "radio",
 								name: "g115-loc",
 								checked: unref(settings).cacheLocation === "browser",
-								onChange: _cache[23] || (_cache[23] = ($event) => chooseLocation("browser"))
-							}, null, 40, _hoisted_60), _cache[66] || (_cache[66] = createTextVNode("浏览器内", -1))]), createBaseVNode("label", { class: normalizeClass({ off: !unref(fc).supported }) }, [createBaseVNode("input", {
+								onChange: _cache[24] || (_cache[24] = ($event) => chooseLocation("browser"))
+							}, null, 40, _hoisted_60), _cache[67] || (_cache[67] = createTextVNode("浏览器内", -1))]), createBaseVNode("label", { class: normalizeClass({ off: !unref(fc).supported }) }, [createBaseVNode("input", {
 								type: "radio",
 								name: "g115-loc",
 								disabled: !unref(fc).supported,
 								checked: unref(settings).cacheLocation === "folder",
-								onChange: _cache[24] || (_cache[24] = ($event) => chooseLocation("folder"))
-							}, null, 40, _hoisted_61), _cache[67] || (_cache[67] = createTextVNode("本地文件夹", -1))], 2)]),
+								onChange: _cache[25] || (_cache[25] = ($event) => chooseLocation("folder"))
+							}, null, 40, _hoisted_61), _cache[68] || (_cache[68] = createTextVNode("本地文件夹", -1))], 2)]),
 							unref(settings).cacheLocation === "folder" ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-								createBaseVNode("div", _hoisted_62, [_cache[68] || (_cache[68] = createBaseVNode("span", null, "文件夹", -1)), createBaseVNode("span", _hoisted_63, [createBaseVNode("em", null, toDisplayString(unref(fc).name ? `「${unref(fc).name}」` : "未选择"), 1), createBaseVNode("button", {
+								createBaseVNode("div", _hoisted_62, [_cache[69] || (_cache[69] = createBaseVNode("span", null, "文件夹", -1)), createBaseVNode("span", _hoisted_63, [createBaseVNode("em", null, toDisplayString(unref(fc).name ? `「${unref(fc).name}」` : "未选择"), 1), createBaseVNode("button", {
 									class: "btn",
-									onClick: _cache[25] || (_cache[25] = ($event) => unref(ctrl).folderCache.pick().then(loadCacheStats))
+									onClick: _cache[26] || (_cache[26] = ($event) => unref(ctrl).folderCache.pick().then(loadCacheStats))
 								}, toDisplayString(unref(fc).name ? "更换" : "选择"), 1)])]),
-								unref(fc).status === "needs-permission" ? (openBlock(), createElementBlock("div", _hoisted_64, [_cache[69] || (_cache[69] = createBaseVNode("span", null, "需要重新授权，授权前暂存在浏览器内", -1)), createBaseVNode("button", {
-									class: "btn primary",
-									onClick: _cache[26] || (_cache[26] = ($event) => unref(ctrl).folderCache.restore().then(loadCacheStats))
-								}, "授权")])) : createCommentVNode("", true),
-								unref(fc).status === "unavailable" ? (openBlock(), createElementBlock("div", _hoisted_65, [_cache[70] || (_cache[70] = createBaseVNode("span", null, "文件夹不可用（可能已被删除或移动），暂存在浏览器内", -1)), createBaseVNode("span", _hoisted_66, [createBaseVNode("button", {
+								unref(fc).status === "needs-permission" ? (openBlock(), createElementBlock("div", _hoisted_64, [_cache[70] || (_cache[70] = createBaseVNode("span", null, "需要重新授权，授权前暂存在浏览器内", -1)), createBaseVNode("button", {
 									class: "btn primary",
 									onClick: _cache[27] || (_cache[27] = ($event) => unref(ctrl).folderCache.restore().then(loadCacheStats))
+								}, "授权")])) : createCommentVNode("", true),
+								unref(fc).status === "unavailable" ? (openBlock(), createElementBlock("div", _hoisted_65, [_cache[71] || (_cache[71] = createBaseVNode("span", null, "文件夹不可用（可能已被删除或移动），暂存在浏览器内", -1)), createBaseVNode("span", _hoisted_66, [createBaseVNode("button", {
+									class: "btn primary",
+									onClick: _cache[28] || (_cache[28] = ($event) => unref(ctrl).folderCache.restore().then(loadCacheStats))
 								}, "重试"), createBaseVNode("button", {
 									class: "btn",
-									onClick: _cache[28] || (_cache[28] = ($event) => unref(ctrl).folderCache.pick().then(loadCacheStats))
+									onClick: _cache[29] || (_cache[29] = ($event) => unref(ctrl).folderCache.pick().then(loadCacheStats))
 								}, "重新选择")])])) : createCommentVNode("", true),
-								createBaseVNode("div", _hoisted_67, [_cache[72] || (_cache[72] = createBaseVNode("span", null, "上限", -1)), createBaseVNode("span", _hoisted_68, [withDirectives(createBaseVNode("input", {
-									"onUpdate:modelValue": _cache[29] || (_cache[29] = ($event) => unref(settings).folderCacheGB = $event),
+								createBaseVNode("div", _hoisted_67, [_cache[73] || (_cache[73] = createBaseVNode("span", null, "上限", -1)), createBaseVNode("span", _hoisted_68, [withDirectives(createBaseVNode("input", {
+									"onUpdate:modelValue": _cache[30] || (_cache[30] = ($event) => unref(settings).folderCacheGB = $event),
 									class: "inp",
 									type: "number",
 									min: "1",
@@ -15746,13 +15753,13 @@
 										lazy: true,
 										number: true
 									}
-								]]), _cache[71] || (_cache[71] = createTextVNode("GB", -1))])]),
-								_cache[73] || (_cache[73] = createBaseVNode("small", null, "同一台电脑的其他浏览器选同一个文件夹即可共用", -1)),
-								_cache[74] || (_cache[74] = createBaseVNode("small", null, "文件夹被删除、移动或改名后读不出来时，会自动改用浏览器内缓存并弹出提示；恢复文件夹后点「重试」，或重新选择一个文件夹", -1)),
+								]]), _cache[72] || (_cache[72] = createTextVNode("GB", -1))])]),
+								_cache[74] || (_cache[74] = createBaseVNode("small", null, "同一台电脑的其他浏览器选同一个文件夹即可共用", -1)),
+								_cache[75] || (_cache[75] = createBaseVNode("small", null, "文件夹被删除、移动或改名后读不出来时，会自动改用浏览器内缓存并弹出提示；恢复文件夹后点「重试」，或重新选择一个文件夹", -1)),
 								unref(fc).migrated ? (openBlock(), createElementBlock("small", _hoisted_69, "已把 " + toDisplayString(unref(fc).migrated) + " 张浏览器内的图片复制到文件夹", 1)) : createCommentVNode("", true)
 							], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-								createBaseVNode("div", _hoisted_70, [_cache[76] || (_cache[76] = createBaseVNode("span", null, "上限", -1)), createBaseVNode("span", _hoisted_71, [withDirectives(createBaseVNode("input", {
-									"onUpdate:modelValue": _cache[30] || (_cache[30] = ($event) => unref(settings).frameCacheMB = $event),
+								createBaseVNode("div", _hoisted_70, [_cache[77] || (_cache[77] = createBaseVNode("span", null, "上限", -1)), createBaseVNode("span", _hoisted_71, [withDirectives(createBaseVNode("input", {
+									"onUpdate:modelValue": _cache[31] || (_cache[31] = ($event) => unref(settings).frameCacheMB = $event),
 									class: "inp",
 									type: "number",
 									min: "50",
@@ -15767,34 +15774,34 @@
 										lazy: true,
 										number: true
 									}
-								]]), _cache[75] || (_cache[75] = createTextVNode("MB", -1))])]),
+								]]), _cache[76] || (_cache[76] = createTextVNode("MB", -1))])]),
 								createBaseVNode("small", null, "换浏览器不共享" + toDisplayString(unref(fc).persisted ? "；已开启持久存储，磁盘紧张时浏览器不会自动清理" : ""), 1),
 								!unref(fc).supported ? (openBlock(), createElementBlock("small", _hoisted_72, "当前浏览器不支持本地文件夹（需要 Edge / Chrome）")) : createCommentVNode("", true)
 							], 64)),
 							unref(fc).error ? (openBlock(), createElementBlock("small", _hoisted_73, toDisplayString(unref(fc).error), 1)) : createCommentVNode("", true),
-							createBaseVNode("div", _hoisted_74, [_cache[77] || (_cache[77] = createBaseVNode("span", null, "已用", -1)), cacheStats.value ? (openBlock(), createElementBlock("span", _hoisted_75, toDisplayString(unref(formatSize)(cacheStats.value.media.thumbs.bytes + cacheStats.value.media.frames.bytes)), 1)) : (openBlock(), createElementBlock("span", _hoisted_76, toDisplayString(statsFailed.value ? "读取失败" : "读取中…"), 1))]),
+							createBaseVNode("div", _hoisted_74, [_cache[78] || (_cache[78] = createBaseVNode("span", null, "已用", -1)), cacheStats.value ? (openBlock(), createElementBlock("span", _hoisted_75, toDisplayString(unref(formatSize)(cacheStats.value.media.thumbs.bytes + cacheStats.value.media.frames.bytes)), 1)) : (openBlock(), createElementBlock("span", _hoisted_76, toDisplayString(statsFailed.value ? "读取失败" : "读取中…"), 1))]),
 							cacheStats.value ? (openBlock(), createElementBlock("small", _hoisted_77, "缩略图 " + toDisplayString(cacheStats.value.media.thumbs.count) + " 张 · " + toDisplayString(unref(formatSize)(cacheStats.value.media.thumbs.bytes)) + "；帧图 " + toDisplayString(cacheStats.value.media.frames.count) + " 张 · " + toDisplayString(unref(formatSize)(cacheStats.value.media.frames.bytes)), 1)) : createCommentVNode("", true),
 							createBaseVNode("div", _hoisted_78, [createBaseVNode("button", {
 								class: "btn",
-								onClick: _cache[31] || (_cache[31] = ($event) => clearCache("thumbs"))
+								onClick: _cache[32] || (_cache[32] = ($event) => clearCache("thumbs"))
 							}, toDisplayString(confirming.value === "thumbs" ? "确认清空缩略图" : "清空缩略图"), 1), createBaseVNode("button", {
 								class: "btn",
-								onClick: _cache[32] || (_cache[32] = ($event) => clearCache("frames"))
+								onClick: _cache[33] || (_cache[33] = ($event) => clearCache("frames"))
 							}, toDisplayString(confirming.value === "frames" ? "确认清空帧图" : "清空帧图"), 1)])
 						])) : createCommentVNode("", true),
 						createBaseVNode("div", _hoisted_79, [
-							_cache[79] || (_cache[79] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "其他缓存"), createBaseVNode("small", null, "目录列表 60 天内再打开直接显示；图片宽高用于排版。合集配置不在缓存里，清空不受影响")], -1)),
+							_cache[80] || (_cache[80] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "其他缓存"), createBaseVNode("small", null, "目录列表 60 天内再打开直接显示；图片宽高用于排版。合集配置不在缓存里，清空不受影响")], -1)),
 							cacheStats.value ? (openBlock(), createElementBlock("small", _hoisted_80, "目录 " + toDisplayString(cacheStats.value.lists) + " 个；宽高 " + toDisplayString(cacheStats.value.dims) + " 条", 1)) : createCommentVNode("", true),
 							storageText.value ? (openBlock(), createElementBlock("small", _hoisted_81, "浏览器存储（本站全部）：" + toDisplayString(storageText.value), 1)) : createCommentVNode("", true),
 							createBaseVNode("div", _hoisted_82, [createBaseVNode("button", {
 								class: "btn danger",
-								onClick: _cache[33] || (_cache[33] = ($event) => clearCache("all"))
+								onClick: _cache[34] || (_cache[34] = ($event) => clearCache("all"))
 							}, toDisplayString(confirming.value === "all" ? "确认清空全部缓存" : "清空全部缓存"), 1)])
 						]),
 						unref(lan) ? (openBlock(), createElementBlock("div", _hoisted_83, [
-							_cache[87] || (_cache[87] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "局域网服务器"), createBaseVNode("small", null, "连上服务器（局域网或中转）时，卡片、目录先从服务器取，搜索用服务器的全盘索引；令牌有权限时合集等数据用服务器上的、复制和转码交给服务器。连不上时和以前一样")], -1)),
-							createBaseVNode("div", _hoisted_84, [_cache[80] || (_cache[80] = createBaseVNode("span", null, "地址", -1)), withDirectives(createBaseVNode("input", {
-								"onUpdate:modelValue": _cache[34] || (_cache[34] = ($event) => unref(settings).serverUrl = $event),
+							_cache[88] || (_cache[88] = createBaseVNode("span", { class: "lab" }, [createBaseVNode("b", null, "局域网服务器"), createBaseVNode("small", null, "连上服务器（局域网或中转）时，卡片、目录先从服务器取，搜索用服务器的全盘索引；令牌有权限时合集等数据用服务器上的、复制和转码交给服务器。连不上时和以前一样")], -1)),
+							createBaseVNode("div", _hoisted_84, [_cache[81] || (_cache[81] = createBaseVNode("span", null, "地址", -1)), withDirectives(createBaseVNode("input", {
+								"onUpdate:modelValue": _cache[35] || (_cache[35] = ($event) => unref(settings).serverUrl = $event),
 								class: "inp g115-wide",
 								type: "url",
 								placeholder: unref(DEFAULT_SERVER),
@@ -15805,8 +15812,8 @@
 								void 0,
 								{ lazy: true }
 							]])]),
-							createBaseVNode("div", _hoisted_86, [_cache[81] || (_cache[81] = createBaseVNode("span", null, "访问令牌", -1)), withDirectives(createBaseVNode("input", {
-								"onUpdate:modelValue": _cache[35] || (_cache[35] = ($event) => unref(settings).serverToken = $event),
+							createBaseVNode("div", _hoisted_86, [_cache[82] || (_cache[82] = createBaseVNode("span", null, "访问令牌", -1)), withDirectives(createBaseVNode("input", {
+								"onUpdate:modelValue": _cache[36] || (_cache[36] = ($event) => unref(settings).serverToken = $event),
 								class: "inp g115-wide",
 								type: "password",
 								autocomplete: "off",
@@ -15818,35 +15825,35 @@
 								void 0,
 								{ lazy: true }
 							]])]),
-							createBaseVNode("label", _hoisted_87, [_cache[82] || (_cache[82] = createBaseVNode("span", null, [createTextVNode("连上时由服务器执行复制和转码"), createBaseVNode("small", null, "（关掉页面也继续；令牌要有「后台任务」权限）")], -1)), withDirectives(createBaseVNode("input", {
-								"onUpdate:modelValue": _cache[36] || (_cache[36] = ($event) => unref(settings).serverJobs = $event),
+							createBaseVNode("label", _hoisted_87, [_cache[83] || (_cache[83] = createBaseVNode("span", null, [createTextVNode("连上时由服务器执行复制和转码"), createBaseVNode("small", null, "（关掉页面也继续；令牌要有「后台任务」权限）")], -1)), withDirectives(createBaseVNode("input", {
+								"onUpdate:modelValue": _cache[37] || (_cache[37] = ($event) => unref(settings).serverJobs = $event),
 								type: "checkbox"
 							}, null, 512), [[vModelCheckbox, unref(settings).serverJobs]])]),
-							createBaseVNode("label", _hoisted_88, [_cache[84] || (_cache[84] = createBaseVNode("span", null, [createTextVNode("缩略图、帧图走服务器"), createBaseVNode("small", null, "（自动：局域网里走服务器，经中转时直连 115 更快）")], -1)), withDirectives(createBaseVNode("select", {
-								"onUpdate:modelValue": _cache[37] || (_cache[37] = ($event) => unref(settings).serverMedia = $event),
+							createBaseVNode("label", _hoisted_88, [_cache[85] || (_cache[85] = createBaseVNode("span", null, [createTextVNode("缩略图、帧图走服务器"), createBaseVNode("small", null, "（自动：局域网里走服务器，经中转时直连 115 更快）")], -1)), withDirectives(createBaseVNode("select", {
+								"onUpdate:modelValue": _cache[38] || (_cache[38] = ($event) => unref(settings).serverMedia = $event),
 								class: "inp",
 								"aria-label": "缩略图、帧图走服务器"
-							}, [..._cache[83] || (_cache[83] = [
+							}, [..._cache[84] || (_cache[84] = [
 								createBaseVNode("option", { value: "auto" }, "自动", -1),
 								createBaseVNode("option", { value: "always" }, "总是", -1),
 								createBaseVNode("option", { value: "never" }, "从不", -1)
 							])], 512), [[vModelSelect, unref(settings).serverMedia]])]),
-							createBaseVNode("label", _hoisted_89, [_cache[85] || (_cache[85] = createBaseVNode("span", null, [createTextVNode("强制使用该地址"), createBaseVNode("small", null, "（不是局域网地址也用，经中转测试时）")], -1)), withDirectives(createBaseVNode("input", {
-								"onUpdate:modelValue": _cache[38] || (_cache[38] = ($event) => unref(settings).serverForce = $event),
+							createBaseVNode("label", _hoisted_89, [_cache[86] || (_cache[86] = createBaseVNode("span", null, [createTextVNode("强制使用该地址"), createBaseVNode("small", null, "（不是局域网地址也用，经中转测试时）")], -1)), withDirectives(createBaseVNode("input", {
+								"onUpdate:modelValue": _cache[39] || (_cache[39] = ($event) => unref(settings).serverForce = $event),
 								type: "checkbox"
 							}, null, 512), [[vModelCheckbox, unref(settings).serverForce]])]),
 							createBaseVNode("div", _hoisted_90, [
-								_cache[86] || (_cache[86] = createBaseVNode("span", null, "状态", -1)),
+								_cache[87] || (_cache[87] = createBaseVNode("span", null, "状态", -1)),
 								createBaseVNode("span", _hoisted_91, toDisplayString(lanText.value), 1),
 								createBaseVNode("button", {
 									class: "btn",
 									disabled: unref(lan).state.status === "probing",
-									onClick: _cache[39] || (_cache[39] = ($event) => unref(lan).probe())
+									onClick: _cache[40] || (_cache[40] = ($event) => unref(lan).probe())
 								}, "重新连接", 8, _hoisted_92)
 							])
 						])) : createCommentVNode("", true),
 						unref(localCache) ? (openBlock(), createElementBlock("div", _hoisted_93, [
-							createBaseVNode("span", _hoisted_94, [_cache[88] || (_cache[88] = createBaseVNode("b", null, "风控记录", -1)), createBaseVNode("small", null, "本机最近 " + toDisplayString(unref(50)) + " 次遇到 115 人机验证（911）时，是哪个请求触发的，以及之前 1 分钟各接口的请求数", 1)]),
+							createBaseVNode("span", _hoisted_94, [_cache[89] || (_cache[89] = createBaseVNode("b", null, "风控记录", -1)), createBaseVNode("small", null, "本机最近 " + toDisplayString(unref(50)) + " 次遇到 115 人机验证（911）时，是哪个请求触发的，以及之前 1 分钟各接口的请求数", 1)]),
 							!risks.value.length ? (openBlock(), createElementBlock("small", _hoisted_95, "还没有记录")) : (openBlock(), createElementBlock("ol", _hoisted_96, [(openBlock(true), createElementBlock(Fragment, null, renderList(risks.value, (r) => {
 								return openBlock(), createElementBlock("li", { key: r.at }, [
 									createBaseVNode("b", null, toDisplayString(new Date(r.at).toLocaleString()), 1),
@@ -15857,7 +15864,7 @@
 							}), 128))])),
 							risks.value.length ? (openBlock(), createElementBlock("div", _hoisted_97, [createBaseVNode("button", {
 								class: "btn",
-								onClick: _cache[40] || (_cache[40] = ($event) => unref(ctrl).riskLog.clear())
+								onClick: _cache[41] || (_cache[41] = ($event) => unref(ctrl).riskLog.clear())
 							}, "清空记录")])) : createCommentVNode("", true)
 						])) : createCommentVNode("", true)
 					]))
@@ -45502,9 +45509,16 @@
 				sort: q.sort,
 				order: q.order,
 				thumbSize: ui.thumbSize,
-				cover: { ...settings.cover }
+				...settings.coverCustom ? {
+					cover: { ...settings.cover },
+					coverExplicit: true
+				} : {}
 			}).catch(() => {});
 		};
+		watch(() => [settings.cover.mode, settings.cover.value], () => {
+			settings.coverCustom = true;
+			beat();
+		});
 		if (lan) {
 			watch(() => lan.state.status === "on" && browser.state.confirmed, (ok) => ok && beat());
 			watch(() => [
